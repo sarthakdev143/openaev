@@ -20,6 +20,7 @@ import { CONTRACT_OUTPUT_ELEMENT_TYPE_KEYS } from '../findings/ContractOutputEle
 import { hasSpecificDirtyFieldAI, trackedFields } from '../payloads/utils/payloadFormToPayloadInput';
 import FiligranValuesContext from './customization/FiligranValuesContext';
 import LockedFields from './customization/LockedFields';
+import ActionMitigationFormTab from './form/ActionMitigationFormTab';
 import ActionRemediationFormTab from './form/ActionRemediationFormTab';
 import CommandsFormTab from './form/CommandsFormTab';
 import GeneralFormTab from './form/GeneralFormTab';
@@ -403,7 +404,11 @@ const ThreatArsenalActionForm = ({
             )}
 
             {currentTab === 'DetectionRules' && (
-              <LockedFields><RemediationFormTabs actionId={initialValues?.action_id} /></LockedFields>
+              <LockedFields>
+                {isRemediationEnabled
+                  ? <ActionMitigationFormTab actionId={initialValues?.action_id || undefined} />
+                  : <RemediationFormTabs actionId={initialValues?.action_id} />}
+              </LockedFields>
             )}
 
             {currentTab === 'Remediation' && (
